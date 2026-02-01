@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Library</title>
+  </head>
+  <body>
+    <h1>My Library</h1>
+    <!-- {% if books|length == 0 %}
+      <p>No books in library.</p>
+    {% endif %} -->
+    <!-- {% for book in books %} -->
+    <!-- <ul>
+      <li>
+
+          <p>{{ book.title }} by {{ book.author }} - Rating: {{ book.rating }} <a href="{{ url_for('edit', book_id=book.id )}}">Edit Rating</a> </p>
+
+      </li>
+    </ul>
+    {% endfor %} -->
+    <p>Book: {{ book.title }} by {{ book.author }}</p>
+    <form action="{{ url_for('edit', book_id=book.id) }}" method="POST">
+      <label>New Rating</label>
+      <input type="text" name='rating' placeholder="{{ book.rating }}"/>
+      <button type="submit">Change Rating</button>
+    </form>
+
+  </body>
+</html>
